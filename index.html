@@ -256,7 +256,8 @@
   .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.8rem; padding-bottom: 1rem; border-bottom: 1px solid color-mix(in srgb, var(--on-panel) 20%, transparent); }
   .row:last-child { border-bottom: 0; padding-bottom: 0; }
   .row .k { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--on-panel) 60%, transparent); }
-  .row .v { font-weight: 500; font-size: 1.1rem; overflow-wrap: anywhere; user-select: all; }
+  .row .v { font-weight: 500; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .row .v a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold); cursor: pointer; position: relative; z-index: 1; }
   .copy { font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; background: transparent; color: var(--on-panel); border: 1.5px solid color-mix(in srgb, var(--on-panel) 45%, transparent); border-radius: 999px; padding: 0.4rem 0.9rem; }
   .copy:hover { border-color: var(--gold); color: var(--gold); }
   @media (max-width: 52rem) { .contact-in { grid-template-columns: minmax(0, 1fr); } }
