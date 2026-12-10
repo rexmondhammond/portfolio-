@@ -485,7 +485,7 @@ nav a.l.cur{color:var(--ink);border-bottom-color:var(--gold)}
   }
 
   function bar(show) {
-    var nav = [['about', 'About'], ['services', 'Services'], ['work', 'Work'], ['analytics', 'Analytics'], ['dashboards', 'Dashboards'], ['path', 'Path'], ['toolkit', 'Toolkit'], ['credentials', 'Credentials']]
+    var nav = [['about', 'About'], ['services', 'Services'], ['work', 'Work'], ['analytics', 'Analytics'], ['dashboards', 'Dashboards'], ['path', 'Path'], ['toolkit', 'Toolkit'], ['credentials', 'Credentials'], ['card', 'Card']]
       .filter(function (n) { return show[n[0]]; })
       .map(function (n) { return '<a class="l" href="#' + n[0] + '">' + n[1] + '</a>'; }).join('');
     var initial = esc((C.meta.shortName || C.meta.name || 'R').trim().charAt(0).toUpperCase());
@@ -886,13 +886,14 @@ nav a.l.cur{color:var(--ink);border-bottom-color:var(--gold)}
   function card() {
     var k = C.card;
     return '<section id="card">' + sectionHead('Business card', k.title) + '<p class="sub" style="max-width:40rem">' + esc(k.intro) + '</p>' +
-      '<div class="bcards"><figure><img src="' + esc(k.front) + '" alt="Front of the business card: portrait, name, role and contact details" width="2125" height="1300" loading="lazy"><figcaption>Front</figcaption></figure>' +
-      '<figure><img src="' + esc(k.back) + '" alt="Back of the business card: QR code to this website, services and LinkedIn" width="2125" height="1300" loading="lazy"><figcaption>Back</figcaption></figure></div>' +
-      '<div class="cta"><a class="btn btn-gold" href="' + esc(k.pdf) + '" download>Download print-ready PDF</a>' +
+      '<div class="bcards"><figure><a href="' + esc(k.front) + '" target="_blank" rel="noopener" aria-label="Open the front of the card full size"><img src="' + esc(k.front) + '" alt="Front of the business card: portrait, name, role and contact details" width="2125" height="1300"></a><figcaption>Front. Tap to open full size.</figcaption></figure>' +
+      '<figure><a href="' + esc(k.back) + '" target="_blank" rel="noopener" aria-label="Open the back of the card full size"><img src="' + esc(k.back) + '" alt="Back of the business card: QR code to this website, services and LinkedIn" width="2125" height="1300"></a><figcaption>Back. Tap to open full size.</figcaption></figure></div>' +
+      '<div class="cta"><a class="btn btn-gold" href="' + esc(k.pdf) + '" download="Rexmond_Hammond_Business_Card.pdf">Download print-ready PDF</a>' +
+      '<a class="btn btn-line" href="' + esc(k.pdf) + '" target="_blank" rel="noopener">View PDF</a>' +
       '<a class="btn btn-line" href="' + esc(k.front) + '" download>Front (PNG)</a>' +
       '<a class="btn btn-line" href="' + esc(k.back) + '" download>Back (PNG)</a>' +
       (C.contact && C.contact.vcf ? '<a class="btn btn-line" href="' + esc(C.contact.vcf) + '" download>Save contact</a>' : '') + '</div>' +
-      '<p class="fnote">Print size is 90 x 55 mm. Ask your printer to add bleed if they need it.</p></section>';
+      '<p class="fnote">If a download does not start in your phone browser, use "View PDF" or tap a card image, then save it from there. Print size is 90 x 55 mm.</p></section>';
   }
 
   function contact() {
@@ -1153,6 +1154,15 @@ nav a.l.cur{color:var(--ink);border-bottom-color:var(--gold)}
     }, { rootMargin: '-35% 0px -55% 0px' });
     Object.keys(links).forEach(function (k) { var el = document.getElementById(k); if (el) io.observe(el); });
   })();
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href="#card"]') : null;
+    if (!a) return;
+    var el = document.getElementById('card'); if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ block: 'start' });
+    try { history.replaceState(null, '', '#card'); } catch (err) {}
+  });
 </script>
 </body>
 </html>
